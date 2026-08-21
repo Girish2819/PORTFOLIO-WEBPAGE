@@ -48,7 +48,7 @@ const Education = () => {
           <h2 className="text-5xl font-bold mb-6 text-white">
             Education
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-700 mx-auto rounded-full mb-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mx-auto rounded-full mb-6"></div>
           <p className="text-gray-300 text-lg max-w-2xl mx-auto">
             My academic journey and educational background
           </p>
@@ -100,7 +100,7 @@ const Education = () => {
 
                 {/* Type badge */}
                 <div className="pt-2">
-                  <span className="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-semibold group-hover:bg-cyan-500/20 group-hover:text-cyan-400 transition-colors">
+                  <span className="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-xs font-semibold group-hover:bg-yellow-500/20 group-hover:text-yellow-400 transition-colors">
                     {edu.type}
                   </span>
                 </div>

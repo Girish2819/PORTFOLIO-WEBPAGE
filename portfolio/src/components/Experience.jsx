@@ -61,7 +61,7 @@ const Experience = () => {
               }`}
               style={{ transitionDelay: `${300 + i * 200}ms` }}
             >
-              <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-lg p-6 rounded-xl border-2 border-purple-500/50 shadow-lg shadow-purple-500/20">
+              <div className="bg-gradient-to-br from-black/90 to-amber-950/30 backdrop-blur-lg p-6 rounded-xl border-2 border-amber-500/50 shadow-lg shadow-amber-500/20">
                 <div className="flex justify-between mb-2">
                   <h3 className="text-2xl md:text-3xl font-bold text-white">{exp.title}</h3>
                   <span className="text-lg md:text-xl text-gray-400">{exp.date}</span>

@@ -63,7 +63,7 @@ const Skills = () => {
       const angle = Math.random() * 2 * Math.PI;
       const dirX = Math.cos(angle);
       const dirY = Math.sin(angle);
-      const speed = Math.max(40, containerSize.width * 0.15) * (0.95 + Math.random() * 0.1);
+      const speed = Math.max(48, containerSize.width * 0.18) * (0.95 + Math.random() * 0.1);
 
       return { id: index, name: skill.name, iconUrl: skill.iconUrl, color: skill.color, x, y, dirX, dirY, speed, radius };
     });
@@ -81,7 +81,7 @@ const Skills = () => {
       if (lastTimestampRef.current == null) lastTimestampRef.current = timestamp;
       const dtMs = timestamp - lastTimestampRef.current;
       lastTimestampRef.current = timestamp;
-      const dt = Math.min(0.008, Math.max(0.0, dtMs / 1000)); // Clamp to 120fps for ultra-smooth motion
+      const dt = Math.min(0.016, Math.max(0.0, dtMs / 1000)); // Keep movement smooth while matching normal 60fps timing
 
       setSkills((prevSkills) => {
         const updatedSkills = [...prevSkills];
@@ -201,7 +201,7 @@ const Skills = () => {
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             My Skills
           </h2>
-          <div className="w-12 xs:w-16 sm:w-20 md:w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
+          <div className="w-12 xs:w-16 sm:w-20 md:w-24 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
         </div>
 
         <div

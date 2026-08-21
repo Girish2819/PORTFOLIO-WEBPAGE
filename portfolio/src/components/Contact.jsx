@@ -120,7 +120,7 @@ const Contact = () => {
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             Connect with me
           </h2>
-          <div className="w-16 xs:w-20 sm:w-24 md:w-28 h-1 bg-gradient-to-r from-blue-500 to-blue-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
+          <div className="w-16 xs:w-20 sm:w-24 md:w-28 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
           <p className="text-gray-300 text-sm xs:text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             Feel free to reach out for collaborations or just a friendly chat
           </p>
@@ -128,7 +128,7 @@ const Contact = () => {
 
         <div className={`grid xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-6 xs:gap-8 sm:gap-10 md:gap-12`}>
           {/* Contact Form */}
-          <div className={`bg-slate-800/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-purple-500/30 transition-all duration-1000 ease-out ${
+          <div className={`bg-black/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-amber-500/30 transition-all duration-1000 ease-out ${
             isVisible 
               ? 'opacity-100 translate-x-0 translate-y-0' 
               : 'opacity-0 -translate-x-[100vw] translate-y-8'
@@ -146,7 +146,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                   placeholder="Your name"
                 />
               </div>
@@ -162,7 +162,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -178,7 +178,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors resize-none"
                   placeholder="Your message here..."
                 />
               </div>
@@ -189,7 +189,7 @@ const Contact = () => {
                 className={`w-full font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform flex items-center justify-center gap-2 ${
                   isSubmitting 
                     ? 'bg-gray-600 cursor-not-allowed' 
-                    : 'bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 hover:scale-105'
+                    : 'bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-800 hover:scale-105'
                 }`}
               >
                 {isSubmitting ? (
@@ -226,11 +226,11 @@ const Contact = () => {
               ? 'opacity-100 translate-x-0 translate-y-0' 
               : 'opacity-0 translate-x-[100vw] translate-y-8'
           }`} style={{ transitionDelay: '500ms' }}>
-            <div className="bg-slate-800/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-purple-500/30">
+            <div className="bg-black/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-amber-500/30">
               <h3 className="text-2xl font-bold text-white mb-6">Get in touch</h3>
               
               <div className="space-y-4">
-                <a href="mailto:girishranjan71@gmail.com" className="flex items-center gap-3 text-purple-300 hover:text-purple-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-purple-500/30 hover:border-purple-400/60">
+                <a href="mailto:girishranjan71@gmail.com" className="flex items-center gap-3 text-amber-300 hover:text-amber-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-amber-500/30 hover:border-amber-400/60">
                   <Mail size={20} />
                   <div>
                     <div className="font-medium">Personal Email</div>
@@ -238,7 +238,7 @@ const Contact = () => {
                   </div>
                 </a>
                 
-                <a href="mailto:23cs3025@rgipt.ac.in" className="flex items-center gap-3 text-purple-300 hover:text-purple-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-purple-500/30 hover:border-purple-400/60">
+                <a href="mailto:23cs3025@rgipt.ac.in" className="flex items-center gap-3 text-amber-300 hover:text-amber-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-amber-500/30 hover:border-amber-400/60">
                   <Mail size={20} />
                   <div>
                     <div className="font-medium">Academic Email</div>
@@ -246,7 +246,7 @@ const Contact = () => {
                   </div>
                 </a>
                 
-                <a href="tel:+918114548249" className="flex items-center gap-3 text-purple-300 hover:text-purple-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-purple-500/30 hover:border-purple-400/60">
+                <a href="tel:+918114548249" className="flex items-center gap-3 text-amber-300 hover:text-amber-200 transition-all duration-300 hover:scale-105 bg-white/5 px-4 py-3 rounded-lg border border-amber-500/30 hover:border-amber-400/60">
                   <Phone size={20} />
                   <div>
                     <div className="font-medium">Phone</div>
@@ -257,14 +257,14 @@ const Contact = () => {
             </div>
 
             {/* Social Links */}
-            <div className="bg-slate-800/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-purple-500/30">
+            <div className="bg-black/50 backdrop-blur-sm p-4 xs:p-6 sm:p-8 rounded-2xl border border-amber-500/30">
               <h3 className="text-2xl font-bold text-white mb-6">Follow me</h3>
               <div className="flex gap-4">
                 <a href="https://github.com/Girish2819" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-white transition-all duration-300 hover:scale-110 bg-white/5 p-4 rounded-lg border border-gray-500/30 hover:border-gray-400/60">
                   <Github size={24} />
                   <span className="font-medium">GitHub</span>
                 </a>
-                <a href="https://www.linkedin.com/in/girish-ranjan-b00717288" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-400 hover:text-white transition-all duration-300 hover:scale-110 bg-white/5 p-4 rounded-lg border border-blue-500/30 hover:border-blue-400/60">
+                <a href="https://www.linkedin.com/in/girish-ranjan-b00717288" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-amber-400 hover:text-white transition-all duration-300 hover:scale-110 bg-white/5 p-4 rounded-lg border border-amber-500/30 hover:border-amber-400/60">
                   <Linkedin size={24} />
                   <span className="font-medium">LinkedIn</span>
                 </a>

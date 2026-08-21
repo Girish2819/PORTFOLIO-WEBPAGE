@@ -50,7 +50,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex justify-center md:justify-center items-center">
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-6 py-3 shadow-2xl shadow-purple-500/20 hover:shadow-purple-500/30 transition-all duration-500">
+          <nav className="hidden md:flex items-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-6 py-3 shadow-2xl shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-500">
             <div className="flex items-center gap-4">
               {/* Navigation Items */}
               <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function Navbar() {
                     key={item.name}
                     onClick={() => handleNavClick(item)}
                     className={`text-white/80 hover:text-white transition-all duration-300 font-medium text-sm uppercase tracking-wider px-3 py-1 rounded-full hover:bg-white/10 hover:scale-105 ${
-                      activeSection === item.name.toLowerCase() ? 'text-purple-300 bg-white/10' : ''
+                      activeSection === item.name.toLowerCase() ? 'text-amber-300 bg-white/10' : ''
                     }`}
                   >
                     {item.name}
@@ -73,7 +73,7 @@ export default function Navbar() {
               {/* Resume Button */}
               <button
                 onClick={handleResumeClick}
-                className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-semibold px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 flex items-center gap-2 border border-white/20 hover:border-blue-400/50 shadow-lg hover:shadow-blue-500/25"
+                className="bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-800 text-white font-semibold px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 flex items-center gap-2 border border-white/20 hover:border-amber-400/50 shadow-lg hover:shadow-amber-500/25"
               >
                 <Download className="w-4 h-4" />
                 <span className="text-sm uppercase tracking-wide">Resume</span>
@@ -92,14 +92,14 @@ export default function Navbar() {
 
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl shadow-purple-500/20">
+          <div className="md:hidden mt-4 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl shadow-amber-500/20">
             <div className="space-y-2">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => handleNavClick(item)}
                   className={`w-full text-left text-white/80 hover:text-white transition-all duration-300 font-medium text-sm uppercase tracking-wider px-4 py-3 rounded-lg hover:bg-white/10 ${
-                    activeSection === item.name.toLowerCase() ? 'text-purple-300 bg-white/10' : ''
+                    activeSection === item.name.toLowerCase() ? 'text-amber-300 bg-white/10' : ''
                   }`}
                 >
                   {item.name}
@@ -109,7 +109,7 @@ export default function Navbar() {
               {/* Mobile Resume Button */}
               <button
                 onClick={handleResumeClick}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 border border-white/20 hover:border-blue-400/50 shadow-lg hover:shadow-blue-500/25 mt-2"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-800 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 border border-white/20 hover:border-amber-400/50 shadow-lg hover:shadow-amber-500/25 mt-2"
               >
                 <Download className="w-4 h-4" />
                 <span className="text-sm uppercase tracking-wide">Download Resume</span>

@@ -109,7 +109,7 @@ const Projects = () => {
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             Featured Projects
           </h2>
-          <div className="w-16 xs:w-20 sm:w-24 md:w-28 h-1 bg-gradient-to-r from-blue-500 to-blue-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
+          <div className="w-16 xs:w-20 sm:w-24 md:w-28 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
           <p className="text-gray-300 text-sm xs:text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             A showcase of my recent work and creative solutions
           </p>
@@ -146,7 +146,7 @@ const Projects = () => {
                           <h3 className="text-lg xs:text-xl sm:text-xl md:text-2xl font-bold text-white group-hover:text-white transition-colors duration-300 mb-1">
                             {project.title}
                           </h3>
-                          <div className="flex items-center gap-2 text-purple-300 font-semibold text-xs">
+                            <div className="flex items-center gap-2 text-amber-300 font-semibold text-xs">
                             <User className="w-3 h-3" />
                             {project.role}
                           </div>
@@ -178,10 +178,10 @@ const Projects = () => {
 
                     {/* Features */}
                     <div className="mb-4 p-3 bg-gray-800/50 rounded-xl">
-                      <h5 className="text-cyan-400 font-semibold mb-2 text-xs">Key Features:</h5>
+                      <h5 className="text-amber-400 font-semibold mb-2 text-xs">Key Features:</h5>
                       <div className="flex flex-wrap gap-1">
                         {project.features.map((feature, i) => (
-                          <span key={i} className="px-2 py-1 bg-cyan-500/20 text-cyan-300 text-xs rounded-full">
+                          <span key={i} className="px-2 py-1 bg-amber-500/20 text-amber-300 text-xs rounded-full">
                             {feature}
                           </span>
                         ))}
@@ -193,7 +193,7 @@ const Projects = () => {
                       {project.tech.map((tech, techIndex) => (
                         <span 
                           key={techIndex}
-                          className="px-2 py-1 bg-gray-800/50 text-gray-300 text-xs rounded-full border border-purple-500/30 group-hover:border-cyan-400/50 group-hover:text-cyan-300 transition-all duration-300"
+                          className="px-2 py-1 bg-gray-800/50 text-gray-300 text-xs rounded-full border border-amber-500/30 group-hover:border-amber-400/50 group-hover:text-amber-300 transition-all duration-300"
                         >
                           {tech}
                         </span>
@@ -201,12 +201,12 @@ const Projects = () => {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex gap-3 pt-3 border-t border-purple-500/20">
+                    <div className="flex gap-3 pt-3 border-t border-amber-500/20">
                       <a 
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-xs text-gray-400 hover:text-cyan-400 transition-colors duration-300 px-3 py-1 rounded-lg hover:bg-gray-800/50"
+                        className="flex items-center gap-1 text-xs text-gray-400 hover:text-amber-400 transition-colors duration-300 px-3 py-1 rounded-lg hover:bg-gray-800/50"
                       >
                         <Github size={14} />
                         <span>Code</span>
@@ -217,7 +217,7 @@ const Projects = () => {
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-xs text-gray-400 hover:text-cyan-400 transition-colors duration-300 px-3 py-1 rounded-lg hover:bg-gray-800/50"
+                          className="flex items-center gap-1 text-xs text-gray-400 hover:text-amber-400 transition-colors duration-300 px-3 py-1 rounded-lg hover:bg-gray-800/50"
                         >
                           <Eye size={14} />
                           <span>Demo</span>

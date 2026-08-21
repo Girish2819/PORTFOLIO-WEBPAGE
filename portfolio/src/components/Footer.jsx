@@ -18,8 +18,8 @@ const Footer = () => {
       icon: Linkedin, 
       label: "LinkedIn", 
       href: "https://www.linkedin.com/in/girish-ranjan-b00717288", 
-      color: "hover:text-blue-400",
-      bgColor: "hover:bg-blue-600/50"
+      color: "hover:text-amber-400",
+      bgColor: "hover:bg-amber-600/50"
     },
     { 
       icon: Mail, 
@@ -39,11 +39,11 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-gray-900 to-gray-950 border-t border-purple-500/20">
+    <footer className="relative bg-gradient-to-b from-black via-amber-950/20 to-black border-t border-amber-500/20">
       {/* Background Effects */}
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full blur-3xl"></div>
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-cyan-600 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-600 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-yellow-600 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative z-10 container-max py-16">
@@ -64,7 +64,7 @@ const Footer = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-3 bg-gray-800/50 rounded-full text-gray-400 ${social.color} ${social.bgColor} transition-all duration-300 hover:scale-110`}
+                  className={`p-3 bg-black/50 rounded-full text-gray-400 ${social.color} ${social.bgColor} transition-all duration-300 hover:scale-110`}
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -81,7 +81,7 @@ const Footer = () => {
                 <a
                   key={index}
                   href={link.href}
-                  className="block text-gray-400 hover:text-cyan-400 transition-colors duration-300 hover:translate-x-1 transform"
+                  className="block text-gray-400 hover:text-amber-400 transition-colors duration-300 hover:translate-x-1 transform"
                 >
                   {link.name}
                 </a>
@@ -95,13 +95,13 @@ const Footer = () => {
             <div className="space-y-3">
               <a 
                 href="mailto:girishranjan71@gmail.com"
-                className="block text-gray-400 hover:text-cyan-400 transition-colors duration-300"
+                className="block text-gray-400 hover:text-amber-400 transition-colors duration-300"
               >
                 girishranjan71@gmail.com
               </a>
               <a 
                 href="tel:+918114548249"
-                className="block text-gray-400 hover:text-cyan-400 transition-colors duration-300"
+                className="block text-gray-400 hover:text-amber-400 transition-colors duration-300"
               >
                 +91-8114548249
               </a>
@@ -114,17 +114,11 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-purple-500/20 pt-8">
+        <div className="border-t border-amber-500/20 pt-8">
           <div className="flex flex-col items-center gap-6">
-            <p className="text-gray-500 text-sm flex items-center gap-2">
-              © 2024 Girish Ranjan. Made with 
-              <Heart className="w-4 h-4 text-pink-500 animate-pulse" /> 
-              and lots of coffee
-            </p>
-            
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-800/50 rounded-full text-gray-400 hover:text-white hover:bg-blue-600/30 transition-all duration-300 hover:scale-105"
+              className="flex items-center gap-2 px-4 py-2 bg-black/50 rounded-full text-gray-400 hover:text-white hover:bg-amber-600/30 transition-all duration-300 hover:scale-105"
             >
               <ArrowUp className="w-4 h-4" />
               <span className="text-sm">Back to Top</span>
@@ -134,7 +128,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Gradient Line */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
     </footer>
   );
 };
