@@ -29,7 +29,7 @@ console.log("✅ Gmail SMTP connection successful");
 
     console.log(" Sending email...");
 
-    const info = await transporter.sendMail(mailOptions);
+   
 
     const mailOptions = {
       from: process.env.EMAIL_USER,
