@@ -1,4 +1,3 @@
-
 import Contact from "../models/Contact.js";
 import { Resend } from "resend";
 
@@ -16,7 +15,7 @@ export const sendMessage = async (req, res) => {
       });
     }
 
-    // Save message to MongoDB
+    // 1. Save message to MongoDB
     const newMsg = new Contact({
       name,
       email,
@@ -27,13 +26,16 @@ export const sendMessage = async (req, res) => {
 
     console.log("✅ Message saved to MongoDB");
 
-    // Send email using Resend
-    const { data, error } = await resend.emails.send({
-      from: "Portfolio <onboarding@resend.dev>",
-      to: [process.env.EMAIL_USER],
-      replyTo: email,
-      subject: `New Portfolio Message from ${name}`,
-      text: `
+    // 2. Try to send email
+    try {
+      console.log("📧 Sending email through Resend...");
+
+      const { data, error } = await resend.emails.send({
+        from: "Portfolio <onboarding@resend.dev>",
+        to: [process.env.EMAIL_USER],
+        reply_to: email,
+        subject: `New Portfolio Message from ${name}`,
+        text: `
 You received a new message from your portfolio.
 
 Name: ${name}
@@ -41,21 +43,34 @@ Email: ${email}
 
 Message:
 ${message}
-      `,
-    });
+        `,
+      });
 
-    // Handle Resend error
-    if (error) {
-      console.error("❌ Resend error:", error);
+      if (error) {
+        console.error("❌ Resend error:", error);
 
-      return res.status(500).json({
-        success: false,
-        message: "Message saved, but email could not be sent",
+        // Message is already saved in MongoDB
+        return res.status(201).json({
+          success: true,
+          message:
+            "Message received successfully, but email notification failed.",
+        });
+      }
+
+      console.log("✅ Email sent successfully:", data);
+
+    } catch (emailError) {
+      console.error("❌ Email sending failed:", emailError);
+
+      // Still return success because MongoDB saved it
+      return res.status(201).json({
+        success: true,
+        message:
+          "Message received successfully, but email notification failed.",
       });
     }
 
-    console.log("✅ Email sent successfully:", data);
-
+    // 3. Everything worked
     return res.status(201).json({
       success: true,
       message: "Message sent successfully",
