@@ -49,11 +49,11 @@ const Experience = () => {
         }`}>
           <h2 className="text-5xl md:text-6xl font-bold mb-12 text-center text-white">Experience</h2>
         </div>
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-6xl mx-auto space-y-8">
           {experiences.map((exp, i) => (
             <ScrollReveal
               key={i}
-              className={i === 0 ? 'w-full md:w-1/2 md:pr-4' : 'w-full md:w-1/2 md:ml-auto md:pl-4 md:mt-8'}
+              className={i === 0 ? 'w-full md:w-1/2 md:pr-4' : 'w-full md:w-1/2 md:ml-auto md:pl-4'}
               delay={i * 180}
             >
               <div className="bg-gradient-to-br from-black/90 to-amber-950/30 backdrop-blur-lg p-6 rounded-xl border-2 border-amber-500/50 shadow-lg shadow-amber-500/20">

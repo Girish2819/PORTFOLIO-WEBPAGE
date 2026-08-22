@@ -277,7 +277,7 @@ const Projects = () => {
             <React.Fragment key={index}>
               <ScrollReveal
                 className="flex justify-center mb-36"
-                delay={index * 180}
+                delay={index * 90}
               >
               <div ref={(element) => { projectCardRefs.current[index] = element; }} className="project-card-shell w-full max-w-xs xs:max-w-sm sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="glass-effect rounded-2xl overflow-hidden card-hover group">
