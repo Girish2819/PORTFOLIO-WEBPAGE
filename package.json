@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Full-stack portfolio application",
   "scripts": {
-    "build": "cd portfolio && npm install && npm run build",
+    "build": "cd server && npm install && cd ../portfolio && npm install && npm run build",
     "start": "cd server && node server.js",
     "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
     "server:dev": "cd server && npm run dev",
