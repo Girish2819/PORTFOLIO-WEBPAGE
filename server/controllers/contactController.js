@@ -1,57 +1,72 @@
+
 import Contact from "../models/Contact.js";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendMessage = async (req, res) => {
   try {
     const { name, email, message } = req.body;
-    const newMsg = new Contact({ name, email, message });
-    await newMsg.save();
 
-       console.log(" Message saved to MongoDB");
+    // Validate input
+    if (!name || !email || !message) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, email, and message are required",
+      });
+    }
 
-    // Optional: send email to you
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 10000,
+    // Save message to MongoDB
+    const newMsg = new Contact({
+      name,
+      email,
+      message,
     });
 
-    console.log("🔍 Checking Gmail SMTP...");
+    await newMsg.save();
 
-await transporter.verify();
+    console.log("✅ Message saved to MongoDB");
 
-console.log("✅ Gmail SMTP connection successful");
-
-    console.log(" Sending email...");
-
-   
-
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_USER,
+    // Send email using Resend
+    const { data, error } = await resend.emails.send({
+      from: "Portfolio <onboarding@resend.dev>",
+      to: [process.env.EMAIL_USER],
       replyTo: email,
       subject: `New Portfolio Message from ${name}`,
       text: `
-              You received a new message from your portfolio.
+You received a new message from your portfolio.
 
-              Name: ${name}
-              Email: ${email}
+Name: ${name}
+Email: ${email}
 
-              Message:
-      ${message}
-        `,
-    };
+Message:
+${message}
+      `,
+    });
 
-     const info = await transporter.sendMail(mailOptions);
-     console.log(" Email sent:", info.messageId);
+    // Handle Resend error
+    if (error) {
+      console.error("❌ Resend error:", error);
 
-    res.status(201).json({ success: true, message: "Message sent successfully" });
+      return res.status(500).json({
+        success: false,
+        message: "Message saved, but email could not be sent",
+      });
+    }
+
+    console.log("✅ Email sent successfully:", data);
+
+    return res.status(201).json({
+      success: true,
+      message: "Message sent successfully",
+    });
+
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error("❌ Contact error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
   }
 };
