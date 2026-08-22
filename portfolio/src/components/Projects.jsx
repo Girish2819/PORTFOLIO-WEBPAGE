@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Code, ExternalLink, Github, Eye, Calendar, User, Star, ArrowRight } from "lucide-react";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
+import ScrollReveal from "./ScrollReveal";
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState(null);
   const [setRef, isVisible] = useScrollAnimationWithRef(0.1, 200);
+  const projectCanvasRef = useRef(null);
+  const projectCardRefs = useRef([]);
+  const [connectorLayout, setConnectorLayout] = useState({ width: 0, height: 0, paths: [] });
 
   const projects = [
     {
@@ -77,34 +81,146 @@ const Projects = () => {
         "Optimized Performance"
       ],
     },
-    
-    // {
-    //   title: "Blinkit Clone",
-    //   role: "Frontend Developer",
-    //   year: "2025",
-    //   description:
-    //     "Created a responsive Blinkit clone with smooth UI, navigation, and dynamic product grid.",
-    //   tech: ["HTML", "CSS", "JavaScript"],
-    //   icon: "🛒",
-    //   color: "#FFCD00",
-    //   category: "frontend",
-    //   github: "https://github.com/Girish2819/blinkit.git",
-    //   demo: "#",
-    //   featured: false,
-    //   image:
-    //     "https://images.unsplash.com/photo-1607083206173-67fc75676c92?w=600&h=400&fit=crop",
-    //   features: ["Responsive Design", "Interactive UI", "Product Grid Layout"],
-    // },
-    
+    {
+      title: "Hostel",
+      role: "JavaScript Project",
+      year: "2025",
+      description: "A public JavaScript project for managing hostel information and workflows.",
+      tech: ["JavaScript"],
+      icon: "🏠",
+      color: "#E76F51",
+      category: "javascript",
+      github: "https://github.com/Girish2819/Hostel",
+      featured: false,
+      features: ["Hostel Management", "Responsive Interface"],
+    },
+    {
+      title: "AI Call Agent",
+      role: "TypeScript Project",
+      year: "2025",
+      description: "Institute inquiry agent built to help answer questions through AI-powered calls.",
+      tech: ["TypeScript"],
+      icon: "📞",
+      color: "#2A9D8F",
+      category: "typescript",
+      github: "https://github.com/Girish2819/Ai-call-agent",
+      featured: false,
+      features: ["Institute Inquiry Agent", "AI Call Workflow"],
+    },
+    {
+      title: "Voice Agent",
+      role: "TypeScript Project",
+      year: "2025",
+      description: "Inquiry voice agent for institutions, designed to guide callers and share information.",
+      tech: ["TypeScript"],
+      icon: "🎙️",
+      color: "#457B9D",
+      category: "typescript",
+      github: "https://github.com/Girish2819/voice-agent",
+      featured: false,
+      features: ["Institution Inquiries", "Voice Interaction"],
+    },
+    {
+      title: "GitHub Info",
+      role: "JavaScript Project",
+      year: "2025",
+      description: "Paste any GitHub repository link to filter its information and export it as a CSV file.",
+      tech: ["JavaScript"],
+      icon: "📊",
+      color: "#F4A261",
+      category: "javascript",
+      github: "https://github.com/Girish2819/github-info",
+      featured: false,
+      features: ["Repository Information", "CSV Export"],
+    },
+    {
+      title: "Wall Calendar",
+      role: "JavaScript Project",
+      year: "2025",
+      description: "Interactive calendar component created for a frontend engineering challenge.",
+      tech: ["JavaScript"],
+      icon: "📅",
+      color: "#8AB17D",
+      category: "javascript",
+      github: "https://github.com/Girish2819/Wall-Calendar",
+      featured: false,
+      features: ["Interactive Calendar", "Frontend Engineering Challenge"],
+    },
   ];
+
+  useEffect(() => {
+  const updateConnectors = () => {
+    if (!projectCanvasRef.current) return;
+    const canvasBounds = projectCanvasRef.current.getBoundingClientRect();
+    const cards = projectCardRefs.current;
+    const paths = cards.slice(0, -1).map((card, index) => {
+      const nextCard = cards[index + 1];
+      if (!card || !nextCard) return null;
+      const cardBounds = card.getBoundingClientRect();
+      const nextBounds = nextCard.getBoundingClientRect();
+      const lineX = 0.5;
+      const startY = cardBounds.bottom - canvasBounds.top;
+      const endY = nextBounds.top - canvasBounds.top;
+      const lineTop = Math.min(cardBounds.bottom, nextBounds.top);
+      const lineBottom = Math.max(cardBounds.bottom, nextBounds.top);
+      const visibleLineLength = Math.max(0, Math.min(lineBottom, window.innerHeight) - Math.max(lineTop, 0));
+      const lineLength = Math.max(lineBottom - lineTop, 1);
+      return {
+        path: `M ${lineX} ${startY} L ${lineX} ${endY}`,
+        dotX: lineX,
+        dotY: (startY + endY) / 2,
+        opacity: Math.min(1, visibleLineLength / lineLength),
+      };
+    }).filter(Boolean);
+
+    setConnectorLayout({ width: canvasBounds.width, height: canvasBounds.height, paths });
+  };
+
+  let frame = null;
+  const handleScroll = () => {
+    if (!frame) frame = requestAnimationFrame(() => { updateConnectors(); frame = null; });
+  };
+
+  let rafLoopId = null;
+  const trackTransition = (durationMs = 900) => {
+    const start = performance.now();
+    const step = (now) => {
+      updateConnectors();
+      if (now - start < durationMs) rafLoopId = requestAnimationFrame(step);
+      else rafLoopId = null;
+    };
+    rafLoopId = requestAnimationFrame(step);
+  };
+
+  const initialFrame = requestAnimationFrame(() => { updateConnectors(); trackTransition(); });
+  const resizeObserver = new ResizeObserver(updateConnectors);
+  if (projectCanvasRef.current) resizeObserver.observe(projectCanvasRef.current);
+  projectCardRefs.current.forEach((card) => card && resizeObserver.observe(card));
+
+  const handleTransitionEnd = () => updateConnectors();
+  projectCardRefs.current.forEach((card) => card && card.addEventListener("transitionend", handleTransitionEnd));
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("resize", handleScroll);
+
+  return () => {
+    cancelAnimationFrame(initialFrame);
+    if (frame) cancelAnimationFrame(frame);
+    if (rafLoopId) cancelAnimationFrame(rafLoopId);
+    resizeObserver.disconnect();
+    window.removeEventListener("scroll", handleScroll);
+    window.removeEventListener("resize", handleScroll);
+    projectCardRefs.current.forEach((card) => card && card.removeEventListener("transitionend", handleTransitionEnd));
+  };
+}, [projects.length]); // isVisible removed
 
   return (
     <section id="projects" className="section-padding relative z-30">
       <div ref={setRef} className="container-max relative z-10">
         <div className={`text-center mb-8 xs:mb-12 sm:mb-16 px-2 xs:px-4 transition-all duration-1000 ease-out ${
           isVisible 
-            ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 -translate-x-[100vw] translate-y-8'
+            ? 'opacity-100 translate-y-0' 
+            : 'opacity-0 translate-y-8'
         }`}>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             Featured Projects
@@ -116,23 +232,57 @@ const Projects = () => {
         </div>
 
         {/* Projects Zigzag Layout */}
-        <div className="space-y-12">
-          {projects.map((project, index) => (
-            <div 
-              key={index} 
-              className={`flex justify-center ${index % 2 === 0 ? 'lg:justify-start' : 'lg:justify-end'} transition-all duration-1000 ease-out ${
-                isVisible 
-                  ? 'opacity-100 translate-x-0 translate-y-0' 
-                  : `opacity-0 ${index % 2 === 0 ? '-translate-x-[100vw]' : 'translate-x-[100vw]'} translate-y-8`
-              }`}
-              style={{
-                transitionDelay: `${400 + index * 200}ms`
-              }}
+        <div ref={projectCanvasRef} className="project-canvas relative">
+          {connectorLayout.paths.length > 0 && (
+            <svg
+              className="project-connector-overlay"
+              viewBox={`0 0 1 ${connectorLayout.height}`}
+              preserveAspectRatio="xMidYMin meet"
+              aria-hidden="true"
             >
-              <div className="w-full max-w-xs xs:max-w-sm sm:max-w-md md:max-w-lg lg:max-w-4xl">
+              <defs>
+                <filter id="project-connector-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+                  {connectorLayout.paths.map((connector, index) => (
+  <g key={index} style={{ opacity: connector.opacity }}>
+    <path
+      className="project-connector-path project-connector-path-base"
+      d={connector.path}
+    />
+    <path
+      className="project-connector-path"
+      d={connector.path}
+      filter="url(#project-connector-glow)"
+    />
+    <circle
+  className="project-connector-spark"
+  r="2.5"          // was 4
+  filter="url(#project-connector-glow)"
+  style={{
+    offsetPath: `path('${connector.path}')`,
+    animationDelay: `${index * 0.35}s`,
+  }}
+/>
+  </g>
+))}
+            </svg>
+          )}
+          {projects.map((project, index) => (
+            <React.Fragment key={index}>
+              <ScrollReveal
+                className="flex justify-center mb-36"
+                delay={index * 180}
+              >
+              <div ref={(element) => { projectCardRefs.current[index] = element; }} className="project-card-shell w-full max-w-xs xs:max-w-sm sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="glass-effect rounded-2xl overflow-hidden card-hover group">
                   {/* Project Content */}
-                  <div className="p-3 xs:p-4 sm:p-6 md:p-8">
+                  <div className="p-3 xs:p-4 sm:p-6 md:p-7">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-4">
                         {/* Project Icon */}
@@ -227,7 +377,8 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-            </div>
+              </ScrollReveal>
+            </React.Fragment>
           ))}
         </div>
 
@@ -235,7 +386,7 @@ const Projects = () => {
         <div className={`text-center mt-16 transition-all duration-1000 ease-out delay-500 ${
           isVisible 
             ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 translate-x-[100vw] translate-y-8'
+            : 'opacity-0 translate-y-8'
         }`}>
           <div className="glass-effect rounded-2xl p-8 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold text-white mb-4">

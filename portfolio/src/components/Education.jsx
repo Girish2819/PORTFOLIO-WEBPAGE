@@ -1,6 +1,7 @@
 import React from "react";
 import { GraduationCap, Calendar, MapPin } from "lucide-react";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
+import ScrollReveal from "./ScrollReveal";
 import rgiptImage from "../assets/rgipt.jpeg";
 import stXavierImage from "../assets/st.xavier.jpeg";
 import sunShineImage from "../assets/sun-shine.jpeg";
@@ -42,8 +43,8 @@ const Education = () => {
       <div ref={setRef} className="container-max relative z-10">
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${
           isVisible 
-            ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 -translate-x-[100vw] translate-y-8'
+            ? 'opacity-100 translate-y-0' 
+            : 'opacity-0 translate-y-8'
         }`}>
           <h2 className="text-5xl font-bold mb-6 text-white">
             Education
@@ -56,14 +57,10 @@ const Education = () => {
 
         <div className="grid md:grid-cols-3 gap-8">
           {education.map((edu, index) => (
-            <div
+            <ScrollReveal
               key={index}
-              className={`glass-effect rounded-2xl overflow-hidden card-hover group transition-all duration-1000 ease-out ${
-                isVisible 
-                  ? 'opacity-100 translate-x-0 translate-y-0' 
-                  : `opacity-0 ${index % 2 === 0 ? '-translate-x-[100vw]' : 'translate-x-[100vw]'} translate-y-8`
-              }`}
-              style={{ transitionDelay: `${300 + index * 200}ms` }}
+              className="glass-effect rounded-2xl overflow-hidden card-hover group"
+              delay={index * 180}
             >
               {/* Background Image with Overlay */}
               <div className="relative h-48 overflow-hidden">
@@ -105,7 +102,7 @@ const Education = () => {
                   </span>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

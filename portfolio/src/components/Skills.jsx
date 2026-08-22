@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
+import ScrollReveal from "./ScrollReveal";
 
 const Skills = () => {
   const containerRef = useRef(null);
@@ -195,8 +196,8 @@ const Skills = () => {
       <div ref={setRef} className="container-max relative z-10">
         <div className={`text-center mb-6 xs:mb-8 sm:mb-12 md:mb-16 px-2 xs:px-4 transition-all duration-1000 ease-out ${
           isVisible 
-            ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 -translate-x-[100vw] translate-y-8'
+            ? 'opacity-100 translate-y-0' 
+            : 'opacity-0 translate-y-8'
         }`}>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             My Skills
@@ -204,15 +205,12 @@ const Skills = () => {
           <div className="w-12 xs:w-16 sm:w-20 md:w-24 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mx-auto rounded-full mb-3 xs:mb-4 sm:mb-6"></div>
         </div>
 
-        <div
-          ref={containerRef}
-          className={`relative mx-auto rounded-full overflow-hidden bg-gradient-to-br from-gray-900/30 to-gray-800/20 backdrop-blur-sm border-2 border-white/10 shadow-2xl transition-all duration-1000 ease-out ${
-            isVisible 
-              ? 'opacity-100 translate-x-0 translate-y-0' 
-              : 'opacity-0 translate-x-[100vw] translate-y-8'
-          }`}
-          style={{ width: containerSize.width, height: containerSize.height, transitionDelay: '300ms' }}
-        >
+        <ScrollReveal className="mx-auto flex justify-center" delay={300}>
+          <div
+            ref={containerRef}
+            className="relative rounded-full overflow-hidden bg-gradient-to-br from-gray-900/30 to-gray-800/20 backdrop-blur-sm border-2 border-white/10 shadow-2xl"
+            style={{ width: containerSize.width, height: containerSize.height }}
+          >
           {skills.map((skill) => (
             <div key={skill.id} className="relative group">
               <motion.div
@@ -255,7 +253,8 @@ const Skills = () => {
               </div>
             </div>
           ))}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

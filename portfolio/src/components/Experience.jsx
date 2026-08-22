@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
+import ScrollReveal from "./ScrollReveal";
 
 const Experience = () => {
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
@@ -43,23 +44,17 @@ const Experience = () => {
       <div ref={setRef} className="relative z-10">
         <div className={`transition-all duration-1000 ease-out ${
           isVisible 
-            ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 -translate-x-[100vw] translate-y-8'
+            ? 'opacity-100 translate-y-0' 
+            : 'opacity-0 translate-y-8'
         }`}>
           <h2 className="text-5xl md:text-6xl font-bold mb-12 text-center text-white">Experience</h2>
         </div>
         <div className="relative max-w-6xl mx-auto">
           {experiences.map((exp, i) => (
-            <div 
-              key={i} 
-              className={`transition-all duration-1000 ease-out ${
-                isVisible 
-                  ? `opacity-100 translate-x-0 translate-y-0` 
-                  : `opacity-0 ${i === 0 ? '-translate-x-[100vw]' : 'translate-x-[100vw]'} translate-y-8`
-              } ${
-                i === 0 ? 'w-full md:w-1/2 md:pr-4' : 'w-full md:w-1/2 md:ml-auto md:pl-4 md:mt-8'
-              }`}
-              style={{ transitionDelay: `${300 + i * 200}ms` }}
+            <ScrollReveal
+              key={i}
+              className={i === 0 ? 'w-full md:w-1/2 md:pr-4' : 'w-full md:w-1/2 md:ml-auto md:pl-4 md:mt-8'}
+              delay={i * 180}
             >
               <div className="bg-gradient-to-br from-black/90 to-amber-950/30 backdrop-blur-lg p-6 rounded-xl border-2 border-amber-500/50 shadow-lg shadow-amber-500/20">
                 <div className="flex justify-between mb-2">
@@ -71,7 +66,7 @@ const Experience = () => {
                   {exp.details.map((d, idx) => <li key={idx}>{d}</li>)}
                 </ul>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
