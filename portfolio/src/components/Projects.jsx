@@ -13,30 +13,31 @@ const Projects = () => {
   const projects = [
     {
       title: "E-Commerce Platform",
-      role: "Full Stack Developer",
+      // role: "Full Stack Developer",
       year: "2024",
       description:
-        "Built a complete e-commerce solution with authentication, payment gateway, and admin dashboard.",
-      tech: ["Node.js", "Express.js", "MongoDB", "Stripe", "JWT", "React"],
+        "Developed a full-stack e-commerce platform featuring JWT authentication, Stripe payment integration, product management, an admin dashboard, and a Groq API-powered AI chatbot.",
+      tech: ["Node.js", "Express.js", "MongoDB", "React", "Python","Groq API", "Stripe", "JWT"],
       icon: "🛍️",
       color: "#47A248",
-      category: "fullstack",
+      // category: "fullstack",
       github: "https://github.com/Girish2819/ecommerce-app",
-      // demo: "#",
+      demo: "http://ecommerce-app-gules-iota.vercel.app/",
       featured: true,
       image:
         "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
       features: [
-        "REST API Development",
-        "Payment Integration",
-        "Authentication",
-        "Database Design",
-        "Admin Dashboard",
-      ],
+  "RESTful APIs",
+  "Stripe Payments",
+  "JWT Authentication",
+  "MongoDB Database",
+   "AI Chatbot",
+  "Admin Dashboard",
+],
     },
     {
       title: "Skill Connect Platform",
-      role: "Full Stack Developer",
+      // role: "Full Stack Developer",
       year: "2025",
       description:
         "Developed a full-stack web application to connect students and professionals based on their skills and interests. Includes profile management, messaging, and opportunity sharing features.",
@@ -60,7 +61,7 @@ const Projects = () => {
     
     {
       title: "Portfolio Website",
-      role: "Full Stack Developer",
+      // role: "Full Stack Developer",
       year: "2025",
       description:
         "Built a dynamic personal portfolio website using the MERN stack to showcase my projects, skills, and professional experience. Implemented smooth animations, modular design, and backend data management for scalability.",
@@ -277,7 +278,7 @@ const Projects = () => {
             <React.Fragment key={index}>
               <ScrollReveal
                 className="flex justify-center mb-36"
-                delay={index * 90}
+                delay={index * 180}
               >
               <div ref={(element) => { projectCardRefs.current[index] = element; }} className="project-card-shell w-full max-w-xs xs:max-w-sm sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="glass-effect rounded-2xl overflow-hidden card-hover group">
@@ -296,28 +297,28 @@ const Projects = () => {
                           <h3 className="text-lg xs:text-xl sm:text-xl md:text-2xl font-bold text-white group-hover:text-white transition-colors duration-300 mb-1">
                             {project.title}
                           </h3>
-                            <div className="flex items-center gap-2 text-amber-300 font-semibold text-xs">
+                            {/* <div className="flex items-center gap-2 text-amber-300 font-semibold text-xs">
                             <User className="w-3 h-3" />
                             {project.role}
-                          </div>
+                          </div> */}
                         </div>
                       </div>
                       <div className="text-right flex items-center gap-3">
                         {/* Featured Badge */}
-                        {project.featured && (
+                        {/* {project.featured && (
                           <div className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full text-white text-sm font-semibold">
                             <Star className="w-4 h-4" />
                             Featured
                           </div>
-                        )}
+                        )} */}
                         <div>
                           <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
                             <Calendar className="w-3 h-3" />
                             <span>{project.year}</span>
                           </div>
-                          <span className="text-gray-500 text-xs bg-gray-800/30 px-2 py-1 rounded-full">
+                          {/* <span className="text-gray-500 text-xs bg-gray-800/30 px-2 py-1 rounded-full">
                             {project.category}
-                          </span>
+                          </span> */}
                         </div>
                       </div>
                     </div>
@@ -369,8 +370,8 @@ const Projects = () => {
                           rel="noopener noreferrer"
                           className="flex items-center gap-1 text-xs text-gray-400 hover:text-amber-400 transition-colors duration-300 px-3 py-1 rounded-lg hover:bg-gray-800/50"
                         >
-                          <Eye size={14} />
-                          <span>Demo</span>
+                          <ExternalLink size={16} />
+                          <span>Live Demo</span>
                         </a>
                       )}
                     </div>
