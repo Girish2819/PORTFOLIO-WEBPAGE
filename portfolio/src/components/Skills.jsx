@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
 import ScrollReveal from "./ScrollReveal";
 
@@ -213,8 +212,8 @@ const Skills = () => {
           >
           {skills.map((skill) => (
             <div key={skill.id} className="relative group">
-              <motion.div
-                className="absolute flex items-center justify-center cursor-pointer hover:scale-110 transition-all duration-500 ease-out"
+              <div
+                className="skill-icon absolute flex items-center justify-center"
                 style={{
                   width: skill.radius * 2,
                   height: skill.radius * 2,
@@ -226,11 +225,6 @@ const Skills = () => {
                   left: skill.x - skill.radius,
                   top: skill.y - skill.radius,
                 }}
-                whileHover={{ 
-                  scale: 1.15,
-                  transition: { duration: 0.3, ease: "easeOut" }
-                }}
-                transition={{ duration: 0.1, ease: "linear" }}
               >
                 <img
                   src={skill.iconUrl}
@@ -238,7 +232,7 @@ const Skills = () => {
                   className="w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12 xl:w-14 xl:h-14 2xl:w-16 2xl:h-16"
                   style={{ objectFit: "contain", display: "block", filter: "brightness(1.2) saturate(1.3)" }}
                 />
-              </motion.div>
+              </div>
 
               <div
                 className="absolute z-50 px-4 py-2 text-sm font-medium text-white bg-gray-900/90 backdrop-blur-sm rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap border border-white/20"
