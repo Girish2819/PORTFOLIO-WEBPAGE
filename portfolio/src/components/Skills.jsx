@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
 import ScrollReveal from "./ScrollReveal";
 
+const deviconBaseUrl = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+
 const Skills = () => {
   const containerRef = useRef(null);
   const lastTimestampRef = useRef(null);
@@ -25,6 +27,14 @@ const Skills = () => {
     { name: "Linux", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg", color: "#FCC624" },
     { name: "C++", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg", color: "#00599C" },
     { name: "Python", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776AB" },
+     { name: "Docker", iconUrl: `${deviconBaseUrl}/docker/docker-original.svg`, color: "#2496ED" },
+  { name: "AWS", iconUrl: `${deviconBaseUrl}/amazonwebservices/amazonwebservices-original.svg`, color: "#FF9900" },
+  { name: "Microsoft Azure", iconUrl: `${deviconBaseUrl}/azure/azure-original.svg`, color: "#0078D4" },
+  {
+    name: "Google Gemini",
+    iconUrl: "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/gemini-color.svg",
+    color: "#4285F4",
+  },
     { name: "C", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg", color: "#A8B9CC" },
   ];
 
@@ -63,7 +73,7 @@ const Skills = () => {
       const angle = Math.random() * 2 * Math.PI;
       const dirX = Math.cos(angle);
       const dirY = Math.sin(angle);
-      const speed = Math.max(48, containerSize.width * 0.18) * (0.95 + Math.random() * 0.1);
+      const speed = Math.max(32, containerSize.width * 0.12) * (0.95 + Math.random() * 0.1);
 
       return { id: index, name: skill.name, iconUrl: skill.iconUrl, color: skill.color, x, y, dirX, dirY, speed, radius };
     });
@@ -97,14 +107,6 @@ const Skills = () => {
           dirX /= dirLen;
           dirY /= dirLen;
 
-          // Ultra-smooth gradual direction changes
-          if (Math.random() < 0.0005) { // 0.05% chance per frame for direction change
-            const randomAngle = Math.random() * Math.PI * 2;
-            const lerpFactor = 0.05; // Very gradual transition
-            dirX = dirX * (1 - lerpFactor) + Math.cos(randomAngle) * lerpFactor;
-            dirY = dirY * (1 - lerpFactor) + Math.sin(randomAngle) * lerpFactor;
-          }
-
           const dx = dirX * speed * dt;
           const dy = dirY * speed * dt;
           x += dx;
@@ -124,7 +126,7 @@ const Skills = () => {
             // Smooth reflection with gradual direction change
             const dot = dirX * nx + dirY * ny;
             if (dot > 0) {
-              const reflectionStrength = 0.8; // Gradual reflection instead of instant
+              const reflectionStrength = 1;
               dirX = dirX - reflectionStrength * 2 * dot * nx;
               dirY = dirY - reflectionStrength * 2 * dot * ny;
               const len = Math.hypot(dirX, dirY) || 1;

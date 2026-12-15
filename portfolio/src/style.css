@@ -84,7 +84,7 @@
 }
 
 .skill-icon {
-  transition: none;
+  transition: transform 120ms linear;
   will-change: transform;
 }
 
