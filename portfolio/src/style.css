@@ -88,6 +88,27 @@
   will-change: transform;
 }
 
+.profile-photo-square {
+  position: absolute;
+  z-index: 20;
+  border: 1px solid rgba(251, 191, 36, 0.8);
+  border-radius: 1.75rem;
+  pointer-events: none;
+  animation: profile-square-spin 16s linear infinite;
+}
+
+.profile-photo-square--second {
+  border-color: rgba(255, 255, 255, 0.65);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+@keyframes profile-square-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Custom focus styles */
 button:focus,
 a:focus,

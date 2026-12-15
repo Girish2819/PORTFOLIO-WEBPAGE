@@ -80,7 +80,7 @@ const Hero = () => {
                 Software Developer
               </span>
             </div>
-            <div className="relative mx-auto mt-5 h-64 w-64 overflow-hidden rounded-3xl border border-white/[0.12] bg-white/[0.03] p-3 shadow-2xl shadow-black/30 backdrop-blur-lg sm:h-72 sm:w-72 lg:hidden">
+            <div className="relative mx-auto mt-5 h-64 w-64 rounded-3xl border border-white/[0.12] bg-white/[0.03] p-3 shadow-2xl shadow-black/30 backdrop-blur-lg sm:h-72 sm:w-72 lg:hidden">
               <div className="relative h-full w-full overflow-hidden rounded-2xl">
                 <img
                   src={profilePic}
@@ -89,6 +89,8 @@ const Hero = () => {
                 />
                 <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-t from-black/40 via-transparent to-amber-400/10" />
               </div>
+              <div aria-hidden="true" className="profile-photo-square inset-3" />
+              <div aria-hidden="true" className="profile-photo-square profile-photo-square--second inset-4" />
             </div>
           </div>
 
@@ -127,6 +129,8 @@ I’m a <span className="font-semibold text-amber-400">Computer Science</span> u
         <div className="hidden w-full flex-shrink-0 justify-center lg:order-2 lg:flex lg:w-auto">
           <div className="group relative p-3 sm:p-4">
             <div className="absolute right-0 top-0 h-20 w-20 border-r-2 border-t-2 border-amber-500/80" />
+            <div aria-hidden="true" className="profile-photo-square inset-3 sm:inset-4" />
+            <div aria-hidden="true" className="profile-photo-square profile-photo-square--second inset-4 sm:inset-5" />
             <div className="relative h-64 w-64 overflow-hidden rounded-3xl border border-white/[0.12] bg-white/[0.03] p-3 shadow-2xl shadow-black/30 backdrop-blur-lg sm:h-72 sm:w-72 lg:h-80 lg:w-80">
               <div className="relative h-full w-full overflow-hidden rounded-2xl">
               <img
