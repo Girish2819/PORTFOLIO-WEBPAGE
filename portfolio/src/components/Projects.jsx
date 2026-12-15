@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Code, ExternalLink, Github, Eye, Calendar, User, Star, ArrowRight } from "lucide-react";
-import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState(null);
-  const [setRef, isVisible] = useScrollAnimationWithRef(0.1, 200);
   const projectCanvasRef = useRef(null);
   const projectCardRefs = useRef([]);
   const [connectorLayout, setConnectorLayout] = useState({ width: 0, height: 0, paths: [] });
@@ -272,12 +270,8 @@ const Projects = () => {
 
   return (
     <section id="projects" className="section-padding relative z-30">
-      <div ref={setRef} className="container-max relative z-10">
-        <div className={`text-center mb-8 xs:mb-12 sm:mb-16 px-2 xs:px-4 transition-all duration-1000 ease-out ${
-          isVisible 
-            ? 'opacity-100 translate-y-0' 
-            : 'opacity-0 translate-y-8'
-        }`}>
+      <div className="container-max relative z-10">
+        <div className="text-center mb-8 xs:mb-12 sm:mb-16 px-2 xs:px-4">
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 xs:mb-4 sm:mb-6 text-white">
             Featured Projects
           </h2>
