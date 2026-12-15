@@ -26,6 +26,8 @@ const Projects = () => {
   demo: "", // Add your live demo URL
   featured: true,
   image: "/projects/ai-code-review-agent.webp", // Replace with your screenshot path
+    github: "https://github.com/Girish2819/ai-code-review-agent",
+
   features: [
     "Signed GitHub Webhooks",
     "Multi-Agent Code Analysis",
@@ -45,7 +47,10 @@ const Projects = () => {
   github: "", // Add your GitHub repository URL
   demo: "", // Add your live website URL
   featured: true,
-  image: "/projects/restaurant-website.webp", // Replace with your screenshot path
+  image: "/projects/restaurant-website.webp",
+  github: "https://github.com/Girish2819/restaurant-management-system",
+  demo: "https://restaurant-management-system-azure.vercel.app/",
+// Replace with your screenshot path
   features: [
     "Responsive Layout",
     "Digital Menu",
