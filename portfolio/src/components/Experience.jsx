@@ -18,25 +18,16 @@ const Experience = () => {
   }, []);
 
   const experiences = [
-    {
-      title: "SDE Intern",
-      company: "Salahkart",
-      date: "Aug 2025 - Oct 2025",
-      details: [
-        "Worked on developing and enhancing Salah Kart’s website and a Chrome extension",
-        "gaining hands-on experience in front-end and back-end web development.",
-        "Contributed to building scalable features and optimizing application performance",
-      ],
-    },
-    {
-      title: "AAPG SDEC Global Competition",
-      company: "Team Member",
-      date: "2025",
-      details: [
-        "Collaborated with international peers in online competition",
-        "Secured 3rd place globally",
-      ],
-    },
+   {
+  title: "SDE Intern",
+  company: "SalahKart (NextRaise)",
+  date: "Aug 2025 – Oct 2025",
+  details: [
+    "Built responsive front-end features with React, Next.js, TypeScript, and Tailwind CSS, improving usability and cross-browser compatibility.",
+    "Developed AI-powered Chrome extension workflows using JavaScript, TypeScript, Manifest V3, and the Gemini API to automate LinkedIn outreach and draft personalized messages and emails.",
+    "Collaborated with cross-functional teams to debug, review, and integrate production features using Git, GitHub, and CI/CD workflows.",
+  ],
+},
   ];
 
   return (
@@ -47,13 +38,13 @@ const Experience = () => {
             ? 'opacity-100 translate-y-0' 
             : 'opacity-0 translate-y-8'
         }`}>
-          <h2 className="text-5xl md:text-6xl font-bold mb-12 text-center text-white">Experience</h2>
+          <h2 className="text-5xl md:text-6xl font-bold mb-12 text-center text-white underline decoration-amber-400 underline-offset-8">Experience</h2>
         </div>
         <div className="relative max-w-6xl mx-auto space-y-8">
           {experiences.map((exp, i) => (
             <ScrollReveal
               key={i}
-              className={i === 0 ? 'w-full md:w-1/2 md:pr-4' : 'w-full md:w-1/2 md:ml-auto md:pl-4'}
+              className="w-full md:w-3/4 mx-auto"
               delay={i * 180}
             >
               <div className="bg-gradient-to-br from-black/90 to-amber-950/30 backdrop-blur-lg p-6 rounded-xl border-2 border-amber-500/50 shadow-lg shadow-amber-500/20">
@@ -62,7 +53,7 @@ const Experience = () => {
                   <span className="text-lg md:text-xl text-gray-400">{exp.date}</span>
                 </div>
                 <p className="text-lg md:text-xl text-gray-300">{exp.company}</p>
-                <ul className="list-disc list-inside text-base md:text-lg text-gray-300 mt-2">
+                <ul className="list-disc list-inside text-sm md:text-base text-gray-300 mt-2">
                   {exp.details.map((d, idx) => <li key={idx}>{d}</li>)}
                 </ul>
               </div>

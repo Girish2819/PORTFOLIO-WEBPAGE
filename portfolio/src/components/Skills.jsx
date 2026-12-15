@@ -81,7 +81,7 @@ const Skills = () => {
       if (lastTimestampRef.current == null) lastTimestampRef.current = timestamp;
       const dtMs = timestamp - lastTimestampRef.current;
       lastTimestampRef.current = timestamp;
-      const dt = Math.min(0.016, Math.max(0.0, dtMs / 1000)); // Keep movement smooth while matching normal 60fps timing
+      const dt = Math.min(0.05, Math.max(0.0, dtMs / 1000));
 
       setSkills((prevSkills) => {
         const updatedSkills = [...prevSkills];
@@ -105,13 +105,8 @@ const Skills = () => {
             dirY = dirY * (1 - lerpFactor) + Math.sin(randomAngle) * lerpFactor;
           }
 
-          // Ultra-minimal speed variation for smoothness
-          const speedVariation = 0.999 + Math.random() * 0.002; // 0.999x to 1.001x variation
-          const currentSpeed = speed * speedVariation;
-
-          // Calculate movement with smooth interpolation
-          const dx = dirX * currentSpeed * dt;
-          const dy = dirY * currentSpeed * dt;
+          const dx = dirX * speed * dt;
+          const dy = dirY * speed * dt;
           x += dx;
           y += dy;
 
@@ -222,8 +217,9 @@ const Skills = () => {
                   backdropFilter: "blur(15px)",
                   border: `2px solid ${skill.color}80`,
                   boxShadow: `0 8px 32px ${skill.color}40, inset 0 1px 0 rgba(255,255,255,0.2)`,
-                  left: skill.x - skill.radius,
-                  top: skill.y - skill.radius,
+                  left: 0,
+                  top: 0,
+                  transform: `translate3d(${skill.x - skill.radius}px, ${skill.y - skill.radius}px, 0)`,
                 }}
               >
                 <img

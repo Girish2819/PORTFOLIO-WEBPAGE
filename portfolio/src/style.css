@@ -85,6 +85,7 @@
 
 .skill-icon {
   transition: none;
+  will-change: transform;
 }
 
 /* Custom focus styles */

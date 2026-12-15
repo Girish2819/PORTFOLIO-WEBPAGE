@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Code, ExternalLink, Github, Eye, Calendar, User, Star, ArrowRight } from "lucide-react";
 import { useScrollAnimationWithRef } from "../hooks/useScrollAnimation";
-import ScrollReveal from "./ScrollReveal";
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState(null);
@@ -11,13 +10,56 @@ const Projects = () => {
   const [connectorLayout, setConnectorLayout] = useState({ width: 0, height: 0, paths: [] });
 
   const projects = [
+
+{
+  title: "AI Code Review Agent",
+  year: "", // Add the year you built it
+  description:
+    "Built a full-stack application that automatically reviews GitHub pull requests. It analyzes code changes for potential security issues, code smells, naming inconsistencies, and best-practice violations, then posts inline feedback and displays review summaries and scores in a dashboard.",
+  tech: [
+    "React", "Vite", "Python", "FastAPI", "LangGraph",
+    "LangChain", "Gemini API", "MongoDB", "GitHub REST API",
+  ],
+  icon: "🔍",
+  color: "#6366F1",
+  github: "", // Add your GitHub repository URL
+  demo: "", // Add your live demo URL
+  featured: true,
+  image: "/projects/ai-code-review-agent.webp", // Replace with your screenshot path
+  features: [
+    "Signed GitHub Webhooks",
+    "Multi-Agent Code Analysis",
+    "Inline Pull Request Feedback",
+    "Severity-Weighted Review Scores",
+    "Review History Dashboard",
+  ],
+},
+ {
+  title: "Restaurant Website",
+  year: "", // Add the year you built it
+  description:
+    "Built a responsive restaurant website that lets visitors browse the menu and quickly find opening hours, location, and contact details.",
+  tech: ["React", "Tailwind CSS"], // Update to match your stack
+  icon: "🍽️",
+  color: "#D97706",
+  github: "", // Add your GitHub repository URL
+  demo: "", // Add your live website URL
+  featured: true,
+  image: "/projects/restaurant-website.webp", // Replace with your screenshot path
+  features: [
+    "Responsive Layout",
+    "Digital Menu",
+    "Opening Hours and Location",
+    "Contact Information",
+  ],
+},
     {
       title: "E-Commerce Platform",
       // role: "Full Stack Developer",
       year: "2024",
       description:
-        "Developed a full-stack e-commerce platform featuring JWT authentication, Stripe payment integration, product management, an admin dashboard, and a Groq API-powered AI chatbot.",
-      tech: ["Node.js", "Express.js", "MongoDB", "React", "Python","Groq API", "Stripe", "JWT"],
+        "Developed a full-stack e-commerce platform featuring JWT authentication, Braintree payment integration, product management, an admin dashboard, and a Groq API-powered AI chatbot.",
+      tech: ["Node.js", "Express.js", "MongoDB", "React", "Python","Groq API", "Braintree", "JWT"],
       icon: "🛍️",
       color: "#47A248",
       // category: "fullstack",
@@ -284,10 +326,7 @@ const Projects = () => {
           )}
           {projects.map((project, index) => (
             <React.Fragment key={index}>
-              <ScrollReveal
-                className="flex justify-center mb-36"
-                delay={index * 180}
-              >
+              <div className="flex justify-center mb-36">
               <div ref={(element) => { projectCardRefs.current[index] = element; }} className="project-card-shell w-full max-w-xs xs:max-w-sm sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="glass-effect rounded-2xl overflow-hidden card-hover group">
                   {/* Project Content */}
@@ -386,23 +425,19 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-              </ScrollReveal>
+              </div>
             </React.Fragment>
           ))}
         </div>
 
         {/* Call to Action */}
-        <div className={`text-center mt-16 transition-all duration-1000 ease-out delay-500 ${
-          isVisible 
-            ? 'opacity-100 translate-x-0 translate-y-0' 
-            : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="text-center mt-16">
           <div className="glass-effect rounded-2xl p-8 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold text-white mb-4">
               Interested in working together?
             </h3>
             <p className="text-gray-300 mb-6">
-              I'm always excited to work on new projects and collaborate with amazing people.
+              I deliver end-to-end full-stack products, from concept and design through development and deployment.
             </p>
             <a
               href="#contact"
